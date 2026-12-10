@@ -1,53 +1,52 @@
 ## Question
 
-Analyze
+Analyze the domain, zero, and monotonicity of
 
 $$
-f(x)=\frac1{x^2-1}.
+f(x)=\ln x-x+1.
 $$
 
-Determine the domain, asymptotes, sign, and monotonicity on the intervals of the domain. Explain why each interval must be analyzed separately.
+Explain why the analysis must begin with the domain.
 
 ## Solution
 
-**Domain.** $x^2-1=(x-1)(x+1)\ne0$, so
+**Domain first.** The logarithm $\ln x$ is defined only for $x>0$, so
 
 $$
-D_f=(-\infty,-1)\cup(-1,1)\cup(1,\infty).
+D_f=(0,\infty).
 $$
 
-**Asymptotes.** The lines $x=-1$ and $x=1$ are vertical asymptotes, because the numerator equals $1$ while the denominator tends to $0$. The one-sided limits are
+The analysis must begin here, because every later step uses it. Outside the domain the function has no values, so there is nothing to analyze; the formula for $f'$ makes sense only for $x>0$; and when the sign of $f'(x)=\frac{1-x}{x}$ is determined, the denominator $x$ is positive only because $x$ belongs to the domain. Ignoring the domain could also produce false "solutions" with $x\le0$.
+
+**Zero.** For $x=1$:
 
 $$
-\lim_{x\to-1^-}f=+\infty,\quad \lim_{x\to-1^+}f=-\infty,\quad \lim_{x\to1^-}f=-\infty,\quad \lim_{x\to1^+}f=+\infty.
+f(1)=\ln1-1+1=0,
 $$
 
-The line $y=0$ is a horizontal asymptote, since $\lim_{x\to\pm\infty}\frac1{x^2-1}=0$.
+so $x=1$ is a zero. The monotonicity below shows that it is the only one.
 
-**Sign.** The numerator is positive, so the sign of $f$ is the sign of $x^2-1$:
-
-- $f(x)>0$ for $|x|>1$, that is on $(-\infty,-1)$ and $(1,\infty)$,
-- $f(x)<0$ for $|x|<1$, that is on $(-1,1)$.
-
-The function has no zeros. It is even, $f(-x)=f(x)$, so its graph is symmetric about the $y$-axis.
-
-**Monotonicity.** By the chain rule:
+**Monotonicity.**
 
 $$
-f'(x)=-\frac{2x}{(x^2-1)^2}.
+f'(x)=\frac1x-1=\frac{1-x}x,\qquad x>0.
 $$
 
-The denominator is positive on the domain, so the sign of $f'$ is the sign of $-2x$:
+Since $x>0$, the sign of $f'$ is the sign of $1-x$:
 
-| interval | $(-\infty,-1)$ | $(-1,0)$ | $(0,1)$ | $(1,\infty)$ |
-|---|---|---|---|---|
-| sign of $f'$ | $+$ | $+$ | $-$ | $-$ |
-| $f$ | increasing | increasing | decreasing | decreasing |
+- $f'(x)>0$ for $0<x<1$: $f$ is increasing on $(0,1]$,
+- $f'(x)<0$ for $x>1$: $f$ is decreasing on $[1,\infty)$.
 
-At $x=0$ the derivative changes from $+$ to $-$ inside the interval $(-1,1)$, so there is a local maximum $f(0)=-1$ there.
+**Maximum and uniqueness of the zero.** At $x=1$ the derivative changes from $+$ to $-$, so $f$ has a global maximum $f(1)=0$. Hence $f(x)<0$ for every $x\ne1$, and $x=1$ is the only zero. This proves the inequality $\ln x\le x-1$ for all $x>0$.
 
-**Why each interval must be analyzed separately.** The function is not defined at $x=\pm1$, and near these points it jumps between $+\infty$ and $-\infty$. Monotonicity is a property on an interval where the function is defined, and the sign of the derivative only describes the function within such an interval. Although $f'>0$ on both $(-\infty,-1)$ and $(-1,0)$, the function is not increasing on their union: $f(-2)=\frac13$ is larger than $f(-\frac12)=-\frac43$, even though $-2<-\frac12$.
+At the ends of the domain:
+
+$$
+\lim_{x\to0^+}(\ln x-x+1)=-\infty,\qquad \lim_{x\to\infty}(\ln x-x+1)=-\infty,
+$$
+
+since $x$ grows faster than $\ln x$.
 
 ## Verification
 
-$f(-2)=f(2)=\frac13>0$, $f(\frac12)=-\frac43<0$, and $f(0)=-1$ is larger than the neighboring values $f(\pm\frac12)=-\frac43$, confirming the local maximum on $(-1,1)$.
+$f(\frac12)=\ln\frac12+\frac12\approx-0.193<0$, $f(2)=\ln2-1\approx-0.307<0$, and $f(1)=0$. Both neighbors are below the maximum value $0$.
