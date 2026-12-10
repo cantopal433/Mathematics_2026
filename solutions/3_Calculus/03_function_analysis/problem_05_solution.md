@@ -1,53 +1,74 @@
 ## Question
 
-Analyze
+Analyze the monotonicity and extrema of
 
 $$
-f(x)=\frac1{x^2-1}.
+f(x)=xe^{-x}.
 $$
 
-Determine the domain, asymptotes, sign, and monotonicity on the intervals of the domain. Explain why each interval must be analyzed separately.
+Also examine the behavior as $x\to\infty$ and explain how the limit affects the shape of the graph on the right-hand side.
 
 ## Solution
 
-**Domain.** $x^2-1=(x-1)(x+1)\ne0$, so
+**Domain and sign.** The function is defined on $\mathbb R$. Since $e^{-x}>0$, the sign of $f$ is the sign of $x$: negative for $x<0$, zero at $x=0$, positive for $x>0$.
+
+**Derivative.** By the product rule, with $(e^{-x})'=-e^{-x}$:
 
 $$
-D_f=(-\infty,-1)\cup(-1,1)\cup(1,\infty).
+f'(x)=1\cdot e^{-x}+x\cdot(-e^{-x})=(1-x)e^{-x}.
 $$
 
-**Asymptotes.** The lines $x=-1$ and $x=1$ are vertical asymptotes, because the numerator equals $1$ while the denominator tends to $0$. The one-sided limits are
+Since $e^{-x}>0$, the sign of $f'$ is the sign of $1-x$:
+
+- $f'(x)>0$ for $x<1$: $f$ is increasing on $(-\infty,1]$,
+- $f'(x)<0$ for $x>1$: $f$ is decreasing on $[1,\infty)$.
+
+**Extremum.** At $x=1$ the derivative changes from $+$ to $-$, so $f$ has a maximum
 
 $$
-\lim_{x\to-1^-}f=+\infty,\quad \lim_{x\to-1^+}f=-\infty,\quad \lim_{x\to1^-}f=-\infty,\quad \lim_{x\to1^+}f=+\infty.
+f(1)=\frac1e\approx0.368.
 $$
 
-The line $y=0$ is a horizontal asymptote, since $\lim_{x\to\pm\infty}\frac1{x^2-1}=0$.
+It is the global maximum, because $f$ increases on the whole interval to the left of $1$ and decreases on the whole interval to the right.
 
-**Sign.** The numerator is positive, so the sign of $f$ is the sign of $x^2-1$:
-
-- $f(x)>0$ for $|x|>1$, that is on $(-\infty,-1)$ and $(1,\infty)$,
-- $f(x)<0$ for $|x|<1$, that is on $(-1,1)$.
-
-The function has no zeros. It is even, $f(-x)=f(x)$, so its graph is symmetric about the $y$-axis.
-
-**Monotonicity.** By the chain rule:
+**Behavior as $x\to\infty$.**
 
 $$
-f'(x)=-\frac{2x}{(x^2-1)^2}.
+\lim_{x\to\infty}xe^{-x}=\lim_{x\to\infty}\frac{x}{e^x}=0,
 $$
 
-The denominator is positive on the domain, so the sign of $f'$ is the sign of $-2x$:
+because the exponential $e^x$ grows faster than any power of $x$. So the line $y=0$ is a horizontal asymptote on the right.
 
-| interval | $(-\infty,-1)$ | $(-1,0)$ | $(0,1)$ | $(1,\infty)$ |
-|---|---|---|---|---|
-| sign of $f'$ | $+$ | $+$ | $-$ | $-$ |
-| $f$ | increasing | increasing | decreasing | decreasing |
+**Effect on the shape of the graph.** On the right-hand side the function is positive and decreasing after the maximum, and it tends to $0$. So the graph rises to the peak $(1,\frac1e)$, then falls and approaches the $x$-axis from above without ever reaching it. The decrease slows down: the second derivative $f''(x)=(x-2)e^{-x}$ changes sign at $x=2$, where the graph changes from concave down to concave up. On the left, $f(x)\to-\infty$ as $x\to-\infty$.
 
-At $x=0$ the derivative changes from $+$ to $-$ inside the interval $(-1,1)$, so there is a local maximum $f(0)=-1$ there.
+```text
+     ^ y
+     |
+     |      (1, 1/e) maximum
+     |    M
+     | ********
+     | *      *I*(2, 2/e^2) inflection
+     |**        ****
+     |*            *****        approaches y=0 from above
+     **                ********                             x
+-----*------------------------****************-------------->
+     *
+    **
+    *|
+    *|
+    *|
+   **|
+   * |
+   * |
+   * |
 
-**Why each interval must be analyzed separately.** The function is not defined at $x=\pm1$, and near these points it jumps between $+\infty$ and $-\infty$. Monotonicity is a property on an interval where the function is defined, and the sign of the derivative only describes the function within such an interval. Although $f'>0$ on both $(-\infty,-1)$ and $(-1,0)$, the function is not increasing on their union: $f(-2)=\frac13$ is larger than $f(-\frac12)=-\frac43$, even though $-2<-\frac12$.
+Legend:
+  M  global maximum (1, 1/e), about (1, 0.368)
+  I  inflection point (2, 2/e^2), about (2, 0.271)
+  the graph passes through the origin, goes to -inf as x -> -inf,
+  and approaches the x-axis from above as x -> +inf
+```
 
 ## Verification
 
-$f(-2)=f(2)=\frac13>0$, $f(\frac12)=-\frac43<0$, and $f(0)=-1$ is larger than the neighboring values $f(\pm\frac12)=-\frac43$, confirming the local maximum on $(-1,1)$.
+$f'(1)=0$, and the values $f(0)=0$, $f(1)\approx0.368$, $f(2)=2e^{-2}\approx0.271$, $f(5)=5e^{-5}\approx0.034$ increase up to $x=1$ and then decrease towards $0$.
